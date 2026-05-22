@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ETF Master | Capacitación Profesional en Bolsa de Valores</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            900: '#064e3b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-800 bg-slate-50 antialiased selection:bg-emerald-500 selection:text-white">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-40 top-0 bg-white/90 backdrop-blur-md shadow-sm border-b border-slate-200 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-2">
+                    <div class="w-10 h-10 bg-emerald-600 rounded-lg flex items-center justify-center shadow-lg shadow-emerald-600/30">
+                        <i data-lucide="trending-up" class="text-white w-6 h-6"></i>
+                    </div>
+                    <span class="font-bold text-2xl tracking-tight text-slate-900">ETF<span class="text-emerald-600">Master</span></span>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#inicio" class="text-slate-600 hover:text-emerald-600 font-semibold transition">Inicio</a>
+                    <a href="#niveles" class="text-slate-600 hover:text-emerald-600 font-semibold transition">Capacitación</a>
+                    <a href="#calculadora" class="text-slate-600 hover:text-emerald-600 font-semibold transition">Calculadora</a>
+                    <a href="#etf-hub" class="text-slate-600 hover:text-emerald-600 font-semibold transition">Explorador de ETFs</a>
+                    <button onclick="toggleModal('modal-asesoria')" class="bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2.5 rounded-full font-bold shadow-lg shadow-emerald-600/30 transition transform hover:-translate-y-0.5">
+                        Empezar Ahora
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="pt-32 pb-20 lg:pt-48 lg:pb-32 bg-slate-900 text-white relative overflow-hidden">
+        <div class="absolute inset-0 z-0 opacity-20 bg-[url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-900/95 to-emerald-900/80 z-0"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-3xl">
+                <div class="inline-block px-4 py-1.5 rounded-full bg-emerald-500/20 text-emerald-400 font-semibold text-sm mb-6 border border-emerald-500/30">
+                    Capacitación Corporativa y Personal
+                </div>
+                <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-6 leading-tight">
+                    Domina la <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-emerald-600">Bolsa de Valores</span> con Estrategia
+                </h1>
+                <p class="text-lg md:text-xl text-slate-300 mb-10 leading-relaxed max-w-2xl">
+                    Desde la creación de tu cuenta en brokers regulados hasta estrategias avanzadas de ETFs. Construye un portafolio sólido y maximiza tus retornos a largo plazo con nuestra metodología comprobada.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <button onclick="toggleModal('modal-asesoria')" class="flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white px-8 py-4 rounded-full font-bold text-lg shadow-xl shadow-emerald-600/40 transition transform hover:-translate-y-1">
+                        Obtén tu Diagnóstico Gratuito <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </button>
+                    <a href="#niveles" class="flex items-center justify-center bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 px-8 py-4 rounded-full font-bold text-lg transition">
+                        Ver Planes de Estudio
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal (Popup Llamativo) -->
+    <div id="modal-asesoria" class="fixed inset-0 z-50 hidden bg-slate-900/80 backdrop-blur-sm flex justify-center items-center p-4 transition-opacity">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden relative transform transition-all scale-100">
+            <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-emerald-400 to-emerald-600"></div>
+            <button onclick="toggleModal('modal-asesoria')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 transition">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            <div class="p-8">
+                <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mb-6">
+                    <i data-lucide="award" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-slate-900 mb-2">¡Da el primer paso hoy!</h3>
+                <p class="text-slate-600 mb-6">Únete a más de 5,000 inversionistas. Déjanos tus datos y un asesor senior se comunicará contigo para estructurar tu plan educativo.</p>
+                
+                <form onsubmit="submitForm(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">Nombre Completo</label>
+                        <input type="text" required class="w-full px-4 py-3 rounded-lg bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 transition" placeholder="Ej. Carlos Mendoza">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">Correo Electrónico</label>
+                        <input type="email" required class="w-full px-4 py-3 rounded-lg bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 transition" placeholder="tu@correo.com">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">Nivel Actual</label>
+                        <select class="w-full px-4 py-3 rounded-lg bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 transition">
+                            <option>Principiante (Cero experiencia)</option>
+                            <option>Intermedio (Ya invierto en ETFs)</option>
+                            <option>Avanzado (Busco optimización)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-lg transition shadow-lg shadow-emerald-600/30 mt-4">
+                        Solicitar Asesoría
+                    </button>
+                </form>
+                <div id="form-success" class="hidden mt-4 p-4 bg-emerald-50 text-emerald-700 rounded-lg text-sm font-semibold text-center flex items-center justify-center gap-2">
+                    <i data-lucide="check-circle" class="w-5 h-5"></i> ¡Solicitud enviada con éxito!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cursos / Niveles -->
+    <section id="niveles" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-4xl font-extrabold text-slate-900 mb-4">Ruta de <span class="text-emerald-600">Aprendizaje</span></h2>
+                <p class="text-lg text-slate-600">Aprende a comprar y vender ETFs con nuestra metodología estructurada en 3 niveles. Desde abrir tu cuenta hasta la optimización de impuestos.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Principiante -->
+                <div class="bg-slate-50 rounded-2xl p-8 border border-slate-200 hover:border-emerald-500 hover:shadow-xl transition duration-300 group">
+                    <div class="w-14 h-14 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center mb-6 group-hover:bg-emerald-600 group-hover:text-white transition">
+                        <i data-lucide="seedling" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-900 mb-3">Nivel Principiante</h3>
+                    <p class="text-slate-600 mb-6 leading-relaxed">Ideal para quienes inician desde cero. Configura tus bases financieras de forma segura.</p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-start gap-3"><i data-lucide="check" class="text-emerald-500 w-5 h-5 mt-0.5"></i> <span class="text-slate-700">Elección y apertura de cuenta en Brokers regulados (Interactive Brokers, TD Ameritrade).</span></li>
+                        <li class="flex items-start gap-3"><i data-lucide="check" class="text-emerald-500 w-5 h-5 mt-0.5"></i> <span class="text-slate-700">¿Qué es un ETF y cómo funciona?</span></li>
+                        <li class="flex items-start gap-3"><i data-lucide="check" class="text-emerald-500 w-5 h-5 mt-0.5"></i> <span class="text-slate-700">Realizar tu primera orden de compra/venta.</span></li>
+                    </ul>
+                </div>
+
+                <!-- Intermedio -->
+                <div class="bg-white rounded-2xl p-8 border-2 border-emerald-500 shadow-xl relative transform md:-translate-y-4">
+                    <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-emerald-500 text-white px-4 py-1 rounded-full text-sm font-bold uppercase tracking-wide">
+                        Más Popular
+                    </div>
+                    <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="bar-chart-2" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-900 mb-3">Nivel Intermedio</h3>
+                    <p class="text-slate-600 mb-6 leading-relaxed">Para inversores que buscan construir un portafolio a prueba de crisis y diversificado.</p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-start gap-3"><i data-lucide="check" class="text-emerald-500 w-5 h-5 mt-0.5"></i> <span class="text-slate-700">Análisis fundamental de ETFs (Expense ratio, NAV).</span></li>
+                        <li class="flex items-start gap-3"><i data-lucide="check" class="text-emerald-500 w-5 h-5 mt-0.5"></i> <span class="text-slate-700">Estrategias de Core & Satellite.</span></li>
+                        <li class="flex items-start gap-3"><i data-lucide="check" class="text-emerald-500 w-5 h-5 mt-0.5"></i> <span class="text-slate-700">Rebalanceo de portafolio y gestión de riesgo.</span></li>
+                    </ul>
+                </div>
+
+                <!-- Avanzado -->
+                <div class="bg-slate-50 rounded-2xl p-8 border border-slate-200 hover:border-emerald-500 hover:shadow-xl transition duration-300 group">
+                    <div class="w-14 h-14 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center mb-6 group-hover:bg-emerald-600 group-hover:text-white transition">
+                        <i data-lucide="rocket" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-900 mb-3">Nivel Avanzado</h3>
+                    <p class="text-slate-600 mb-6 leading-relaxed">Maximiza el rendimiento y domina los aspectos institucionales y macroeconómicos.</p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-start gap-3"><i data-lucide="check" class="text-emerald-500 w-5 h-5 mt-0.5"></i> <span class="text-slate-700">Cobertura (Hedging) con ETFs Inversos.</span></li>
+                        <li class="flex items-start gap-3"><i data-lucide="check" class="text-emerald-500 w-5 h-5 mt-0.5"></i> <span class="text-slate-700">Rotación sectorial basada en el ciclo económico.</span></li>
+                        <li class="flex items-start gap-3"><i data-lucide="check" class="text-emerald-500 w-5 h-5 mt-0.5"></i> <span class="text-slate-700">Optimización fiscal internacional (ETFs UCITS).</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculadora Section -->
+    <section id="calculadora" class="py-24 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                
+                <!-- Info Calculadora -->
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/20 text-emerald-400 font-semibold text-sm mb-6">
+                        <i data-lucide="calculator" class="w-4 h-4"></i> Herramienta Pro
+                    </div>
+                    <h2 class="text-4xl font-extrabold mb-6">Proyecta tu <span class="text-emerald-400">Libertad Financiera</span></h2>
+                    <p class="text-slate-300 text-lg mb-8 leading-relaxed">
+                        El poder del interés compuesto es la octava maravilla del mundo. Descubre cómo pequeñas aportaciones periódicas en ETFs pueden transformarse en un capital masivo a lo largo del tiempo.
+                    </p>
+                    <div class="flex items-center gap-4 text-sm text-slate-400">
+                        <i data-lucide="info" class="w-8 h-8 text-emerald-500"></i>
+                        <p>Los cálculos asumen la reinversión total de dividendos y una capitalización mensual estándar.</p>
+                    </div>
+                </div>
+
+                <!-- Formulario Calculadora -->
+                <div class="glass-card rounded-3xl p-8">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-300 mb-2">Inversión Inicial (USD)</label>
+                            <div class="relative">
+                                <span class="absolute left-4 top-3 text-slate-400 font-bold">$</span>
+                                <input type="number" id="calc-initial" value="1000" class="w-full pl-8 pr-4 py-3 rounded-xl bg-slate-800/80 border border-slate-700 text-white focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-300 mb-2">Aporte Mensual (USD)</label>
+                            <div class="relative">
+                                <span class="absolute left-4 top-3 text-slate-400 font-bold">$</span>
+                                <input type="number" id="calc-monthly" value="200" class="w-full pl-8 pr-4 py-3 rounded-xl bg-slate-800/80 border border-slate-700 text-white focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-300 mb-2">Tasa Anual Esperada (%)</label>
+                            <div class="relative">
+                                <input type="number" id="calc-rate" value="8" class="w-full px-4 py-3 rounded-xl bg-slate-800/80 border border-slate-700 text-white focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition">
+                                <span class="absolute right-4 top-3 text-slate-400 font-bold">%</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-300 mb-2">Años de Inversión</label>
+                            <input type="number" id="calc-years" value="20" class="w-full px-4 py-3 rounded-xl bg-slate-800/80 border border-slate-700 text-white focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition">
+                        </div>
+                    </div>
+                    
+                    <button onclick="calculateInvestment()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-4 rounded-xl transition shadow-lg shadow-emerald-600/20 mb-8">
+                        Calcular Crecimiento
+                    </button>
+
+                    <!-- Resultados -->
+                    <div class="bg-slate-800/80 rounded-2xl p-6 border border-slate-700">
+                        <div class="text-center mb-6">
+                            <p class="text-slate-400 text-sm font-semibold uppercase tracking-wider mb-1">Saldo Final Estimado</p>
+                            <h3 id="res-balance" class="text-4xl md:text-5xl font-extrabold text-emerald-400">$123,024.12</h3>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 border-t border-slate-700 pt-6">
+                            <div class="text-center border-r border-slate-700">
+                                <p class="text-slate-400 text-xs uppercase mb-1">Total Invertido</p>
+                                <p id="res-invested" class="text-xl font-bold text-white">$49,000.00</p>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-slate-400 text-xs uppercase mb-1">Total Ganancias</p>
+                                <p id="res-profit" class="text-xl font-bold text-emerald-400">+$74,024.12</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ETF Hub (Estilo etf.com) -->
+    <section id="etf-hub" class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+                <div class="max-w-2xl">
+                    <h2 class="text-4xl font-extrabold text-slate-900 mb-4">Explorador de <span class="text-emerald-600">ETFs</span></h2>
+                    <p class="text-slate-600 text-lg">Busca y analiza la información de los ETFs más cotizados del mercado. Compara gastos, sectores y retornos históricos antes de tomar decisiones.</p>
+                </div>
+                <div class="relative w-full md:w-80">
+                    <i data-lucide="search" class="absolute left-4 top-3.5 text-slate-400 w-5 h-5"></i>
+                    <input type="text" id="etf-search" onkeyup="filterETFs()" placeholder="Buscar por Ticker o Nombre..." class="w-full pl-11 pr-4 py-3 rounded-full bg-white border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-sm transition">
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 text-sm uppercase tracking-wider">
+                                <th class="px-6 py-4 font-semibold">Ticker</th>
+                                <th class="px-6 py-4 font-semibold">Nombre del Fondo</th>
+                                <th class="px-6 py-4 font-semibold">Categoría / Sector</th>
+                                <th class="px-6 py-4 font-semibold">Comisión (TER)</th>
+                                <th class="px-6 py-4 font-semibold">Retorno YTD</th>
+                            </tr>
+                        </thead>
+                        <tbody id="etf-tbody" class="divide-y divide-slate-100 text-slate-700">
+                            <!-- JS inyectará los datos aquí -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="bg-slate-50 p-4 border-t border-slate-200 flex justify-center">
+                    <button class="text-emerald-600 font-semibold hover:text-emerald-700 flex items-center gap-1 transition">
+                        Ver base de datos completa <i data-lucide="chevron-right" class="w-4 h-4 mt-0.5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-8 h-8 bg-emerald-600 rounded flex items-center justify-center">
+                            <i data-lucide="trending-up" class="text-white w-5 h-5"></i>
+                        </div>
+                        <span class="font-bold text-xl text-white">ETF<span class="text-emerald-600">Master</span></span>
+                    </div>
+                    <p class="text-sm max-w-sm mb-4">Capacitación financiera de alto nivel. Construye tu patrimonio entendiendo las reglas del juego de Wall Street.</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Navegación</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#inicio" class="hover:text-emerald-500 transition">Inicio</a></li>
+                        <li><a href="#niveles" class="hover:text-emerald-500 transition">Programas</a></li>
+                        <li><a href="#calculadora" class="hover:text-emerald-500 transition">Calculadora</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Legal</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-emerald-500 transition">Términos y Condiciones</a></li>
+                        <li><a href="#" class="hover:text-emerald-500 transition">Aviso de Riesgo</a></li>
+                        <li><a href="#" class="hover:text-emerald-500 transition">Privacidad</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 pt-8 text-xs text-slate-500">
+                <p class="mb-2"><strong>Aviso Importante:</strong> Toda inversión en la bolsa de valores implica un nivel de riesgo. Los rendimientos pasados no garantizan rendimientos futuros. La información provista en esta plataforma tiene fines exclusivamente educativos y no constituye asesoramiento financiero ni recomendación de compra o venta de activos.</p>
+                <p>&copy; 2026 ETF Master Academy. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Inicializar iconos
+        lucide.createIcons();
+
+        // Control del Modal
+        function toggleModal(modalID) {
+            const modal = document.getElementById(modalID);
+            const formSuccess = document.getElementById('form-success');
+            
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                setTimeout(() => {
+                    modal.querySelector('div').classList.add('scale-100');
+                    modal.querySelector('div').classList.remove('scale-95', 'opacity-0');
+                }, 10);
+            } else {
+                modal.classList.add('hidden');
+                if(formSuccess) formSuccess.classList.add('hidden'); // Reset form
+            }
+        }
+
+        function submitForm(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalText = btn.innerText;
+            btn.innerText = "Procesando...";
+            btn.disabled = true;
+            
+            // Simular petición
+            setTimeout(() => {
+                document.getElementById('form-success').classList.remove('hidden');
+                btn.innerText = originalText;
+                btn.disabled = false;
+                e.target.reset();
+                setTimeout(() => {
+                    toggleModal('modal-asesoria');
+                }, 3000);
+            }, 1500);
+        }
+
+        // Lógica de la Calculadora de Inversión
+        function calculateInvestment() {
+            let initial = parseFloat(document.getElementById('calc-initial').value) || 0;
+            let monthly = parseFloat(document.getElementById('calc-monthly').value) || 0;
+            let rate = parseFloat(document.getElementById('calc-rate').value) || 0;
+            let years = parseInt(document.getElementById('calc-years').value) || 0;
+
+            let months = years * 12;
+            let monthlyRate = (rate / 100) / 12;
+            
+            let balance = initial;
+            let totalInvested = initial;
+
+            for(let i = 0; i < months; i++) {
+                balance += monthly;
+                balance += balance * monthlyRate;
+                totalInvested += monthly;
+            }
+
+            let profit = balance - totalInvested;
+
+            // Animar números (simplificado con reemplazo directo, formato USD)
+            const formatter = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+            
+            document.getElementById('res-balance').innerText = formatter.format(balance);
+            document.getElementById('res-invested').innerText = formatter.format(totalInvested);
+            document.getElementById('res-profit').innerText = "+" + formatter.format(profit);
+            
+            // Pequeño efecto visual de actualización
+            const resultsBox = document.getElementById('res-balance').parentElement.parentElement;
+            resultsBox.classList.add('scale-[1.02]', 'ring-2', 'ring-emerald-500');
+            setTimeout(() => {
+                resultsBox.classList.remove('scale-[1.02]', 'ring-2', 'ring-emerald-500');
+                resultsBox.classList.add('transition-all');
+            }, 300);
+        }
+
+        // Run calculo inicial
+        calculateInvestment();
+
+        // Base de Datos Mockeada de ETFs
+        const etfsData = [
+            { ticker: 'VOO', name: 'Vanguard S&P 500 ETF', sector: 'Large Cap Blend EE.UU.', exp: '0.03%', ytd: '+18.4%' },
+            { ticker: 'QQQ', name: 'Invesco QQQ Trust', sector: 'Tecnología / Growth', exp: '0.20%', ytd: '+42.1%' },
+            { ticker: 'SCHD', name: 'Schwab US Dividend Equity', sector: 'Large Value / Dividendos', exp: '0.06%', ytd: '+4.2%' },
+            { ticker: 'VT', name: 'Vanguard Total World Stock', sector: 'Acciones Globales', exp: '0.07%', ytd: '+14.8%' },
+            { ticker: 'VTI', name: 'Vanguard Total Stock Market', sector: 'Mercado Total EE.UU.', exp: '0.03%', ytd: '+17.9%' },
+            { ticker: 'VNQ', name: 'Vanguard Real Estate ETF', sector: 'Bienes Raíces (REITs)', exp: '0.12%', ytd: '-2.1%' },
+            { ticker: 'ARKK', name: 'ARK Innovation ETF', sector: 'Innovación Disruptiva', exp: '0.75%', ytd: '+28.5%' },
+        ];
+
+        function renderETFs(filter = '') {
+            const tbody = document.getElementById('etf-tbody');
+            tbody.innerHTML = '';
+            
+            const filtered = etfsData.filter(e => 
+                e.ticker.toLowerCase().includes(filter.toLowerCase()) || 
+                e.name.toLowerCase().includes(filter.toLowerCase()) ||
+                e.sector.toLowerCase().includes(filter.toLowerCase())
+            );
+
+            if(filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="px-6 py-8 text-center text-slate-500">No se encontraron ETFs con ese término.</td></tr>`;
+                return;
+            }
+
+            filtered.forEach(e => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-50 transition border-b border-slate-100 last:border-0';
+                
+                // Dar color verde o rojo al YTD
+                const ytdColor = e.ytd.startsWith('-') ? 'text-red-500' : 'text-emerald-600';
+
+                tr.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap font-bold text-slate-900">
+                        <span class="bg-slate-100 px-2.5 py-1 rounded-md border border-slate-200">${e.ticker}</span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap font-semibold">${e.name}</td>
+                    <td class="px-6 py-4 whitespace-nowrap"><span class="bg-slate-100 text-slate-600 px-3 py-1 rounded-full text-xs">${e.sector}</span></td>
+                    <td class="px-6 py-4 whitespace-nowrap font-medium">${e.exp}</td>
+                    <td class="px-6 py-4 whitespace-nowrap font-bold ${ytdColor}">${e.ytd}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Función de búsqueda
+        function filterETFs() {
+            const term = document.getElementById('etf-search').value;
+            renderETFs(term);
+        }
+
+        // Renderizar tabla inicial
+        renderETFs();
+
+    </script>
+</body>
+</html>
